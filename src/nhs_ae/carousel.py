@@ -125,14 +125,14 @@ def slide_trusts(con, n, total):
     fig, ax = _slide(
         n, total,
         "Where you go matters\nmore than when",
-        f"4-hour performance in the major A&E of each of {len(raw)} trusts, October 2026.\n"
-        f"From {raw.iloc[0]:.1f}% at the lowest to {raw.iloc[-1]:.1f}% at the highest.",
+        f"Major A&E 4-hour performance at each of {len(raw)} trusts, October 2026.\n"
+        f"The lowest was {raw.iloc[0]:.1f}% and the highest was {raw.iloc[-1]:.1f}%.",
     )
     colours = [ACCENT_2 if p < 50 else CONTEXT for p in raw]
     ax.bar(range(len(raw)), raw, width=0.78, color=colours, zorder=3)
     ax.axhline(STANDARD, color=INK_2, linewidth=1.4, linestyle=(0, (5, 4)), zorder=2)
     ax.text(-0.6, STANDARD + 0.8, "95% standard", fontsize=13.5, color=INK_2, va="bottom")
-    ax.annotate(f"{below} trusts: fewer than half\nseen within 4 hours", (below / 2, 50),
+    ax.annotate(f"In {below} trusts, fewer than half\nwere seen within 4 hours", (below / 2, 50),
                 xytext=(1, 72), textcoords="data", fontsize=15, fontweight="semibold",
                 color=INK, ha="left", va="bottom", linespacing=1.3,
                 arrowprops=dict(arrowstyle="-", color=INK_2, linewidth=1, shrinkA=4, shrinkB=2))
@@ -178,8 +178,8 @@ def slide_long_waits(con, n, total):
     fig, ax = _slide(
         n, total,
         f"12-hour waits for a bed\nare up {change:.1f}% on last year",
-        "Patients waiting 12+ hours in A&E between the decision to admit them\n"
-        "and actually being admitted, England, each month.",
+        "Patients who waited 12+ hours in A&E between the decision to admit them\n"
+        "and being admitted. England, by month.",
     )
     highlight = {year_ago["month"], last["month"]}
     colours = [ACCENT if m in highlight else CONTEXT for m in df["month"]]
