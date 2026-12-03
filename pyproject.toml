@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nhs-ae-pipeline"
-version = "0.0.1"
+version = "0.1.0"
 description = "A tested data pipeline for NHS England's monthly A&E performance data."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+report = ["matplotlib>=3.8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
