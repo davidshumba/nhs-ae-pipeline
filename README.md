@@ -90,6 +90,7 @@ src/nhs_ae/
   pipeline.py   end-to-end run
   download.py   fetch the source files listed in data/sources.csv
   report.py     run the SQL analysis and draw the chart
+  carousel.py   draw the findings as one-per-slide images (docs/carousel/)
 sql/            analysis queries
 tests/          pytest suite with small, hand-checkable sample files
 data/sources.csv  the 19 source URLs (raw data itself is not committed)
@@ -107,6 +108,7 @@ pytest                          # 35 tests
 python -m nhs_ae.download       # download the 19 monthly CSVs into data/raw/
 python -m nhs_ae                # validate and load into data/nhs_ae.duckdb
 python -m nhs_ae.report         # run the SQL analysis and redraw the chart
+python -m nhs_ae.carousel       # one slide per finding, plus a PDF
 ```
 
 ---
